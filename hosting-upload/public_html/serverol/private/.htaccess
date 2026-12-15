@@ -1,0 +1,2 @@
+# Proteksi penuh folder konfigurasi private jika diletakkan di dalam public_html/serverol/private
+Require all denied

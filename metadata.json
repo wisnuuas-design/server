@@ -1,0 +1,6 @@
+{
+  "name": "KASIRKU Roll Server",
+  "description": "Roll Server & Storefront Portal untuk ekosistem kasir Kasirku dengan skema 1 Rol = 1 Transaksi Berhasil, Dual-Wallet 50 Rol Awal + 30 Rol Cadangan 3 Bulanan, Checkout QRIS Per Produk, dan Enterprise Admin Command Center.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

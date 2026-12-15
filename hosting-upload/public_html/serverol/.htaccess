@@ -1,0 +1,52 @@
+# Roll Server — Konfigurasi Apache Subfolder (/serverol/)
+Options -Indexes
+RewriteEngine On
+RewriteBase /serverol/
+
+# Teruskan header Authorization ke PHP (aman untuk CGI/FastCGI/LiteSpeed)
+SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+
+# Kompresi GZIP
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE application/json text/html text/plain text/css application/javascript image/svg+xml application/font-woff2
+</IfModule>
+
+# Browser Caching Aset Statis (Loading Cepat)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set Connection keep-alive
+  Header always set X-Content-Type-Options "nosniff"
+  <FilesMatch "^index\.html$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(js|css|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+# API v1 Client POS (Zero session_start)
+RewriteRule ^api/v1/rolls/sync$ api/v1/rolls_sync.php [L,QSA]
+RewriteRule ^api/v1/rolls/consume$ api/v1/rolls_consume.php [L,QSA]
+RewriteRule ^api/v1/rolls/sync-batch$ api/v1/rolls_sync_batch.php [L,QSA]
+RewriteRule ^api/v1/auth/register$ api/v1/auth_register.php [L,QSA]
+RewriteRule ^api/v1/auth/verify-otp$ api/v1/auth_verify_otp.php [L,QSA]
+RewriteRule ^api/v1/auth/login$ api/v1/auth_login.php [L,QSA]
+
+# API Storefront & Admin Command Center
+RewriteRule ^api/storefront/(.*)$ api/storefront/index.php?route=$1 [L,QSA]
+RewriteRule ^api/admin/(.*)$ api/admin/index.php?route=$1 [L,QSA]
+
+# SPA Fallback ke index.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . index.html [L]
